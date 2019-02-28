@@ -30,7 +30,7 @@
 #### 1. Visual Studio 2017 Community Editionのインストール ####
 
 まずは[公式サイト](https://visualstudio.microsoft.com/ja/thank-you-downloading-visual-studio/?sku=Community&rel=15)からVS2017をダウンロードし, インストールします.
-![screenshot.2](/uploads/f768b6ecb509d4ced3ec1cb8a49c24e9/screenshot.2.png)
+![screenshot.2](wiki/images/screenshot.2.png)
 **.Net デスクトップ開発**と**C++によるデスクトップ開発**が入っていればいいです. 
 
 既にVS2017がインストールされている場合も,  同様に上記インストーラからこの二つが入っていることを確認してください．
@@ -54,7 +54,7 @@
 インストール時のusernameは適当でorganizationは空欄で大丈夫です.
 
 **注意: 途中でVS2017とのIntegrationのチェックを外して, VS2013 shellのinstallにチェックを入れてください.**
-![screenshot.3](/uploads/fcacdf2bc126b5e4fa00fcb62e4ec0b3/screenshot.3.png)
+![screenshot.3](wiki/images/screenshot.3.png)
 インストール後, "C:\TwinCAT\3.1\System\win8settick.bat"を右クリックして, 「管理者として実行」を行ってください.
 
 念のため, 再起動をお勧めします.
@@ -66,7 +66,7 @@
 解凍した物を適当な場所に置いておきます.
 
 ここでは, 名前を"Eigen3"に変更し, C直下に"Lib"フォルダを作り, その中に置きました.
-![screenshot.4](/uploads/219b2533f449150a76417486c391d551/screenshot.4.png)
+![screenshot.4](wiki/images/screenshot.4.png)
 最後にこのパス(この例だとC:\Lib\Eigen3)をシステム環境変数PATHに追加します.
 
 #### 5. Boostのインストール ####
@@ -138,14 +138,14 @@ git submodule update --init --recursive
   * IP Addressの入力を求められますが, 何も入力せずEnterでOKです.
   *  **この作業は, AUTDやPCの電源を落としたり, AUTDをつなぎなおした場合に毎回必要です.**
 3. (初回は)License関係のエラーが出るので, "AUTDServer.exe"を閉じずに, 裏で開かれた"TwinCATAUTDServer"プロジェクトからLisenceを追加します．
-![screenshot.5](/uploads/c1aac0b50e93e00355e23834e6e6d8d6/screenshot.5.png)
+ ![screenshot.5](wiki/images/screenshot.5.png)
   この画像の通りに, SYSTEM→Licenseを開いて, "7 Days Trial License..."をクリックします. 画面に現れた文字列を入力してOKしてください.
   * **この作業はライセンスが切れる度, すなわち7日毎に行う必要があります.**
 
 4. プロジェクトとAUTDServer.exeを閉じ, もう一度AUTDServer.exeを起動します. 特に問題なければAUTDServer.exeもTwinCATAUTDServerも閉じてしまって問題ないです.
  * **No devices were foundと出てしまう場合.** TwinCATAUTDServerプロジェクトのツールバー"TWINCAT"→"Show Realtime Ethernet Compatible Devices..."から, Compatible devicesをinstallします.
- ![screenshot.6](/uploads/127a258e79a4b99606ffd8ea56cb634b/screenshot.6.png)
- ![screenshot.7](/uploads/a304c9dcff0c7a7187f0686e828657cf/screenshot.7.png)
+ ![screenshot.6](wiki/images/screenshot.6.png)
+ ![screenshot.7](wiki/images/screenshot.7.png)
  * この一覧に何もない場合は, TwinCATがPCのネットワークカードに対応してないです. デスクトップの場合は[この辺](https://www.amazon.co.jp/%E3%82%A4%E3%83%B3%E3%83%86%E3%83%AB-Gigabit-Desktop-Adapter-EXPI9301CT/dp/B001CXWWBE)とかを購入してください. ラップトップの場合はあきらめましょう.
 
 5. buildした"autd3-library\autd3-software\client\build\autd3.sln"を開き, 「Ctrl+F5」を押してプログラムを実行します.
