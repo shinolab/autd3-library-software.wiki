@@ -52,7 +52,9 @@
 インストール時のusernameは適当でorganizationは空欄で大丈夫です.
 
 **注意: 途中でVS2017とのIntegrationのチェックを外して, VS2013 shellのinstallにチェックを入れてください.**
+
 ![screenshot.3](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.3.png)
+
 インストール後, "C:\TwinCAT\3.1\System\win8settick.bat"を右クリックして, 「管理者として実行」を行ってください.
 
 念のため, 再起動をお勧めします.
