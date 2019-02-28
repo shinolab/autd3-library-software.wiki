@@ -43,8 +43,6 @@
 
 途中で色々聞かれますが, 基本デフォルトのままで大丈夫です.
 
-ただし, default editorの設定だけは好きな奴に変えておくことをお勧めします(あまり使わないですけどね...). 個人的にはVSCodeを使ってます.
-
 #### 3. TwinCATのインストール ####
 
 [公式サイト](https://www.beckhoff.co.jp/english/default.htm)からTwinCat 3.1 XAEをダウンロードし, 適当に解凍して, インストールします.
@@ -112,20 +110,22 @@
 
 Bash画面から
 
-`git clone http://gitlab.hapis.k.u-tokyo.ac.jp/suzuki/autd3-library.git`
+`git clone https://github.com/shinolab/autd3-library-software.git`
 
 を入力してEnter, (初回のみ)gitlabへのログインが求められるのでログイン.
 
-`cd autd3-library/
+```
+cd autd3-library-software
 git submodule update --init --recursive
-`
+```
+
 をそれぞれ入力しEnter. 終了後, Bashは閉じてもらって大丈夫です.
 
-次に"autd3-library\autd3-software\client"フォルダの中に"build.bat"があるのでこれをダブルクリックで実行してください. (32bit版が欲しい場合はbuild_x86.bat, ただし動作確認してないです...)
+次に"autd3-library-software\client"フォルダの中に"build.bat"があるのでこれをダブルクリックで実行してください. (32bit版が欲しい場合はbuild_x86.bat, ただし動作確認してないです...)
 
 正常に終了すると, buildフォルダ以下にautd3.slnが生成されています.
 
-また, "autd3-library\autd3-software\dist\server"フォルダ以下に"Install.bat"があるのでこれを管理者として実行してください.
+また, "autd3-library-software\dist\server"フォルダ以下に"Install.bat"があるのでこれを管理者として実行してください.
 
 以上で, インストールは終了です.
 
@@ -134,7 +134,7 @@ git submodule update --init --recursive
 ### テスト ###
 
 1. AUTDを電源につなぎ, また, PCとLANケーブルでつなぎます.
-2. まず, "autd3-library\autd3-software\dist\server"フォルダ内の"AUTDServer.exe"を実行します.
+2. まず, "autd3-library-software\dist\server"フォルダ内の"AUTDServer.exe"を実行します.
   * IP Addressの入力を求められますが, 何も入力せずEnterでOKです.
   *  **この作業は, AUTDやPCの電源を落としたり, AUTDをつなぎなおした場合に毎回必要です.**
 3. (初回は)License関係のエラーが出るので, "AUTDServer.exe"を閉じずに, 裏で開かれた"TwinCATAUTDServer"プロジェクトからLisenceを追加します．
@@ -148,6 +148,6 @@ git submodule update --init --recursive
  ![screenshot.7](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.7.png)
  * この一覧に何もない場合は, TwinCATがPCのネットワークカードに対応してないです. デスクトップの場合は[この辺](https://www.amazon.co.jp/%E3%82%A4%E3%83%B3%E3%83%86%E3%83%AB-Gigabit-Desktop-Adapter-EXPI9301CT/dp/B001CXWWBE)とかを購入してください. ラップトップの場合はあきらめましょう.
 
-5. buildした"autd3-library\autd3-software\client\build\autd3.sln"を開き, 「Ctrl+F5」を押してプログラムを実行します.
+5. buildした"autd3-library-software\client\build\autd3.sln"を開き, 「Ctrl+F5」を押してプログラムを実行します.
 
 6. AUTDが動けば成功です.
