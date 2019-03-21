@@ -13,7 +13,7 @@
   * Visual Studio 2017 (15.9.5)
   * TwinCAT 3.1 (3.1.4022.25)
   * CMake (3.13.3)
-*  Library
+* Library
   * Eigen 3 (3.3.7)
   * Boost (1.69.0)
 
