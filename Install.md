@@ -1,5 +1,5 @@
-執筆日時: 2019/01/21  
-最終確認日時: 2019/01/21
+執筆日時: 2019/04/12  
+最終確認日時: 2019/04/12
 
 ### 必要なもの ###
 
@@ -10,9 +10,9 @@
   * 24V電源
   * Cat5e以上のLANケーブル
 * Software
-  * Visual Studio 2017 (15.9.5)
+  * Visual Studio 2019 (16.0.1) or 2017 (15.9.11)
   * TwinCAT 3.1 (3.1.4022.25)
-  * CMake (3.13.3)
+  * CMake 3.14.1以上 (3.14.1)
 * Library
   * Eigen 3 (3.3.7)
   * Boost (1.69.0)
@@ -27,13 +27,15 @@
 
 ### 手順 ###
 
-#### 1. Visual Studio 2017 Community Editionのインストール ####
+#### 1. Visual Studio 2019 Community Editionのインストール ####
 
-まずは[公式サイト](https://visualstudio.microsoft.com/ja/thank-you-downloading-visual-studio/?sku=Community&rel=15)からVS2017をダウンロードし, インストールします.
+2017も同様です.
+
+まずは[公式サイト](https://visualstudio.microsoft.com/ja/thank-you-downloading-visual-studio/?sku=Community&rel=16)からVS2019をダウンロードし, インストールします.
 ![screenshot.2](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.2.png)
 **.Net デスクトップ開発**と**C++によるデスクトップ開発**が入っていればいいです. 
 
-既にVS2017がインストールされている場合も,  同様に上記インストーラからこの二つが入っていることを確認してください．
+既にVS2019がインストールされている場合も,  同様に上記インストーラからこの二つが入っていることを確認してください．
 
 だいぶ時間がかかるので気長に待ちます.
 
@@ -51,7 +53,7 @@
 
 インストール時のusernameは適当でorganizationは空欄で大丈夫です.
 
-**注意: 途中でVS2017とのIntegrationのチェックを外して, VS2013 shellのinstallにチェックを入れてください.**
+**注意: 途中でVS2017等のIntegrationのチェックを外して, VS2013 shellのinstallにチェックを入れてください.**
 
 ![screenshot.3](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.3.png)
 
@@ -114,7 +116,7 @@ Bash画面から
 
 `git clone https://github.com/shinolab/autd3-library-software.git`
 
-を入力してEnter, (初回のみ)gitlabへのログインが求められるのでログイン.
+を入力してEnter.
 
 ```
 cd autd3-library-software
@@ -123,7 +125,8 @@ git submodule update --init --recursive
 
 をそれぞれ入力しEnter. 終了後, Bashは閉じてもらって大丈夫です.
 
-次に"autd3-library-software\client"フォルダの中に"build.bat"があるのでこれをダブルクリックで実行してください. (32bit版が欲しい場合はbuild_x86.bat, ただし動作確認してないです...)
+次に"autd3-library-software\client"フォルダの中に"build.bat"があるのでこれをダブルクリックで実行してください.
+(VS2017やx86を使いたい人はreadmeを参照して下さい.)
 
 正常に終了すると, buildフォルダ以下にautd3.slnが生成されています.
 
@@ -145,7 +148,8 @@ git submodule update --init --recursive
   * **この作業はライセンスが切れる度, すなわち7日毎に行う必要があります.**
 
 4. プロジェクトとAUTDServer.exeを閉じ, もう一度AUTDServer.exeを起動します. 特に問題なければAUTDServer.exeもTwinCATAUTDServerも閉じてしまって問題ないです.
- * **No devices were foundと出てしまう場合.** TwinCATAUTDServerプロジェクトのツールバー"TWINCAT"→"Show Realtime Ethernet Compatible Devices..."から, Compatible devicesをinstallします.  
+ * **No devices were foundと出てしまう場合.**
+  TwinCATAUTDServerプロジェクトのツールバー"TWINCAT"→"Show Realtime Ethernet Compatible Devices..."から, Compatible devicesをinstallします.  
  ![screenshot.6](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.6.png)  
  ![screenshot.7](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.7.png)
  * この一覧に何もない場合は, TwinCATがPCのネットワークカードに対応してないです. デスクトップの場合は[この辺](https://www.amazon.co.jp/%E3%82%A4%E3%83%B3%E3%83%86%E3%83%AB-Gigabit-Desktop-Adapter-EXPI9301CT/dp/B001CXWWBE)とかを購入してください. ラップトップの場合はあきらめましょう.
