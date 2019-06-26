@@ -126,7 +126,7 @@ git submodule update --init --recursive
 をそれぞれ入力しEnter. 終了後, Bashは閉じてもらって大丈夫です.
 
 次に"autd3-library-software\client"フォルダの中に"build.ps1"または"build.bat"があるのでこれをダブルクリックで実行してください.
-(powershell scriptの実行には, 実行ポリシーの変更が必要です. また, VS2017やx86を使いたい人はreadmeを参照して下さい.)
+(powershell scriptの実行には, 実行ポリシーの変更が必要かもしれません. また, VS2017やx86を使いたい人はreadmeを参照して下さい.)
 
 正常に終了すると, buildフォルダ以下にautd3.slnが生成されています.
 
