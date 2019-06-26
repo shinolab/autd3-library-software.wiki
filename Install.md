@@ -1,5 +1,5 @@
-執筆日時: 2019/04/12  
-最終確認日時: 2019/04/12
+執筆日時: 2019/06/26
+最終確認日時: 2019/06/26
 
 ### 必要なもの ###
 
@@ -10,12 +10,12 @@
   * 24V電源
   * Cat5e以上のLANケーブル
 * Software
-  * Visual Studio 2019 (16.0.1) or 2017 (15.9.11)
+  * Visual Studio 2019 (16.1.4) or 2017 (15.9.11)
   * TwinCAT 3.1 (3.1.4022.25)
-  * CMake 3.14.1以上 (3.14.1)
+  * CMake 3.14.1以上 (3.15.0-rc2)
 * Library
   * Eigen 3 (3.3.7)
-  * Boost (1.69.0)
+  * Boost (1.70.0)
 
 とりあえず動かすなら以上を用意すればいいです.
 
@@ -83,7 +83,7 @@
 
 起動後, 解凍フォルダまで移動します.
 
-`cd C:\Lib\boost_1_69_0`
+`cd C:\Lib\boost_1_70_0`
 
 を入力しEnter, 該当フォルダまで移動したら
 
@@ -92,13 +92,13 @@
 と入力しEnter.
 最後に
 
-`b2.exe toolset=msvc-14.1 link=static runtime-link=static,shared --build-dir=build/x64 address-model=64 -j8 install --includedir=C:\Lib\boost_1_69_0\include --libdir=C:\Lib\boost_1_69_0\stage\lib\x64`
+`b2.exe toolset=msvc-14.2 link=static runtime-link=static,shared --build-dir=build/x64 address-model=64 -j8 install --includedir=C:\Lib\boost_1_70_0\include --libdir=C:\Lib\boost_1_70_0\stage\lib\x64`
 
-を入力してEnterでビルドが始まります. かなり長いので気長に待ちましょう. (32bit版が欲しい場合はこのコマンドのx64をx86に, address-model=32にしてください.)
+を入力してEnterでビルドが始まります. かなり長いので気長に待ちましょう. (32bit版が欲しい場合はこのコマンドのx64をx86に, address-model=32にしてください. vs2017の場合はtoolset=msvc-14.1です)
 
 **以上, 各自のインストール先のフォルダとversionによって合わせてください.**
   
-最後に, ユーザ環境変数に**BOOST_ROOTという名前の変数を作り**, このパス(この例だとC:\Lib\boost_1_69_0)を追加します.
+最後に, ユーザ環境変数に**BOOST_ROOTという名前の変数を作り**, このパス(この例だとC:\Lib\boost_1_70_0)を追加します.
   
 #### 6. CMakeのインストール ####
 
@@ -125,8 +125,8 @@ git submodule update --init --recursive
 
 をそれぞれ入力しEnter. 終了後, Bashは閉じてもらって大丈夫です.
 
-次に"autd3-library-software\client"フォルダの中に"build.bat"があるのでこれをダブルクリックで実行してください.
-(VS2017やx86を使いたい人はreadmeを参照して下さい.)
+次に"autd3-library-software\client"フォルダの中に"build.ps1"または"build.bat"があるのでこれをダブルクリックで実行してください.
+(powershell scriptの実行には, 実行ポリシーの変更が必要です. また, VS2017やx86を使いたい人はreadmeを参照して下さい.)
 
 正常に終了すると, buildフォルダ以下にautd3.slnが生成されています.
 
