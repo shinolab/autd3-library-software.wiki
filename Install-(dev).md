@@ -108,7 +108,7 @@ cd autd3-library-software
 git submodule update --init --recursive
 mkdir build
 cd build 
-cmake
+cmake ..
 make
 sudo example_soem/simple_soem
 ```
@@ -129,7 +129,7 @@ cd autd3-library-software
 git submodule update --init --recursive
 mkdir build
 cd build 
-cmake
+cmake ..
 make
 sudo example_soem/simple_soem
 ```
