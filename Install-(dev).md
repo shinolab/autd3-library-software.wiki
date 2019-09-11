@@ -10,7 +10,9 @@
   * 24V電源
   * Cat5e以上のLANケーブル
 * Software
-  * Visual Studio 2019 (16.2.4) or 2017 (15.9.15)
+  * Windows: Visual Studio 2019 (16.2.4) or 2017 (15.9.15)  
+  * Linux: gcc
+  * MacOSX: clang
   * CMake 3.10以上 (3.15.2)
 * Library
   * Eigen 3 (3.3.7)
@@ -23,7 +25,9 @@
 
 もあったほうが良いです.
 
-### 手順 ###
+## 手順 ##
+
+### Windows ###
 
 #### 1. Visual Studio 2019 Community Editionのインストール ####
 
@@ -68,7 +72,7 @@
 Bash画面から
 
 ```
-git clone https://github.com/shinolab/autd3-library-software.git
+git clone -b dev https://github.com/shinolab/autd3-library-software.git
 cd autd3-library-software
 git submodule update --init --recursive
 ```
@@ -83,3 +87,46 @@ git submodule update --init --recursive
 また, "autd3-library-software\dist\server"フォルダ以下に"Install.bat"があるのでこれを管理者として実行してください.
 
 以上で, インストールは終了です.
+
+### Linux ###
+
+Eigenがない場合は
+```
+sudo apt-get install libeigen3-dev
+```
+で入れておいてください.
+
+あとは, ターミナルから
+```
+git clone -b dev https://github.com/shinolab/autd3-library-software.git
+cd autd3-library-software
+git submodule update --init --recursive
+mkdir build
+cd build 
+cmake
+make
+sudo example_soem/simple_soem
+```
+でできます.
+
+### MacOSX ###
+
+Eigenがない場合は
+```
+brew install eigen
+```
+で入れておいてください.
+
+あとは, ターミナルから
+```
+git clone -b dev https://github.com/shinolab/autd3-library-software.git
+cd autd3-library-software
+git submodule update --init --recursive
+mkdir build
+cd build 
+cmake
+make
+sudo example_soem/simple_soem
+```
+でできます. 
+C++のコンパイラをclangに指定しておく必要があります
