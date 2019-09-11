@@ -11,6 +11,7 @@
   * Cat5e以上のLANケーブル
 * Software
   * Windows: Visual Studio 2019 (16.2.4) or 2017 (15.9.15)  
+  * Windows: WinPcap (4.13)
   * Linux: gcc
   * MacOSX: clang
   * CMake 3.10以上 (3.15.2)
@@ -63,7 +64,11 @@
 
 設定はデフォルトのままで大丈夫です．
 
-#### 5. AUTD Libraryのインストール ####
+#### 5. Winpcap ####
+
+これもhttps://www.winpcap.org/install/default.htmからダウンロードしてインストールするだけです.
+
+#### 6. AUTD Libraryのインストール ####
 
 適当な場所でGit Bashを開きます. デフォルトインストールだと, 右クリックメニューに"Git Bash Here"が追加されています.
 
