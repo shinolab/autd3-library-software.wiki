@@ -93,8 +93,6 @@ git submodule update --init --recursive
 
 正常に終了すると, buildフォルダ以下にautd3.slnが生成されています.
 
-また, "autd3-library-software\dist\server"フォルダ以下に"Install.bat"があるのでこれを管理者として実行してください.
-
 以上で, インストールは終了です.
 
 ### Linux ###
