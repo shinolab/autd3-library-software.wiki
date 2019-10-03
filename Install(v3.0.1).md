@@ -81,7 +81,7 @@ devブランチ用
 Bash画面から
 
 ```
-git clone -b dev https://github.com/shinolab/autd3-library-software.git
+git clone https://github.com/shinolab/autd3-library-software.git
 cd autd3-library-software
 git submodule update --init --recursive
 ```
