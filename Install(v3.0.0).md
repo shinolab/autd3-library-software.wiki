@@ -52,7 +52,7 @@
 インストール時のusernameは適当でorganizationは空欄で大丈夫です.
 
 **注意: 途中でVS2017等のIntegrationのチェックを外して, TwinCAT XAE Shellのinstallにチェックを入れてください.**
-
+![twincat](https://github.com/shinolab/autd3-library-software/wiki/images/twincat.png)
 
 インストール後, "C:\TwinCAT\3.1\System\win8settick.bat"を右クリックして, 「管理者として実行」を行ってください.
 
@@ -111,7 +111,7 @@
 
 Bash画面から
 
-`git clone https://github.com/shinolab/autd3-library-software.git`
+`git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.0`
 
 を入力してEnter.
 
@@ -127,7 +127,7 @@ git submodule update --init --recursive
 
 正常に終了すると, buildフォルダ以下にautd3.slnが生成されています.
 
-また, "autd3-library-software\dist\server"フォルダ以下に"Install.bat"があるのでこれを管理者として実行してください.
+また, "autd3-library-software\dist\server"フォルダ以下にある"AUTD.xml"を"C:\TwinCAT\3.1\Config\Io\EtherCAT\"にコピーしてください.
 
 以上で, インストールは終了です.
 
