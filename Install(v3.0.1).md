@@ -1,30 +1,26 @@
 執筆日時: 2019/09/11
 最終確認日時: 2019/09/11
 
-devブランチ用
-
 ### 必要なもの ###
-
-()内は最終確認時のverです.
 
 * Hardware
   * AUTDv3
   * 24V電源
   * Cat5e以上のLANケーブル
 * Software
-  * Windows: Visual Studio 2019 (16.2.4) or 2017 (15.9.15)  
-  * Windows: WinPcap (4.13)
+  * Windows: Visual Studio 2019 or 2017
+  * Windows: WinPcap
   * Linux: gcc
   * MacOSX: clang
-  * CMake 3.10以上 (3.15.2)
+  * CMake 3.10以上
 * Library
-  * Eigen 3 (3.3.7)
+  * Eigen 3
 
 とりあえず動かすなら以上を用意すればいいです.
 
 ただ, 追加で
 
-* Git (2.23.0)
+* Git
 
 もあったほうが良いです.
 
@@ -105,7 +101,7 @@ sudo apt-get install libeigen3-dev
 
 あとは, ターミナルから
 ```
-git clone -b dev https://github.com/shinolab/autd3-library-software.git
+git clone https://github.com/shinolab/autd3-library-software.git
 cd autd3-library-software
 git submodule update --init --recursive
 mkdir build
@@ -126,7 +122,7 @@ brew install eigen
 
 あとは, ターミナルから
 ```
-git clone -b dev https://github.com/shinolab/autd3-library-software.git
+git clone https://github.com/shinolab/autd3-library-software.git
 cd autd3-library-software
 git submodule update --init --recursive
 mkdir build
