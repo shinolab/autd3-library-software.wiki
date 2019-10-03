@@ -28,7 +28,7 @@ devブランチ用
 
 もあったほうが良いです.
 
-また, WindowsでTwinCATを利用する場合は[こちら](https://github.com/shinolab/autd3-library-software/wiki/Install)も参照してください.
+また, WindowsでTwinCATを利用する場合は[こちら](https://github.com/shinolab/autd3-library-software/wiki/Install(v3.0.0))も参照してください.
 
 ## 手順 ##
 
