@@ -1,27 +1,25 @@
-執筆日時: 2019/06/26
-最終確認日時: 2019/06/26
+執筆日時: 2019/10/03
+最終確認日時: 2019/10/03
 
 ### 必要なもの ###
-
-()内は最終確認時のverです.
 
 * Hardware
   * AUTDv3
   * 24V電源
   * Cat5e以上のLANケーブル
 * Software
-  * Visual Studio 2019 (16.1.4) or 2017 (15.9.11)
-  * TwinCAT 3.1 (3.1.4022.25)
-  * CMake 3.14.1以上 (3.15.0-rc2)
+  * Visual Studio 2019 or 2017
+  * TwinCAT 3.1
+  * CMake 3.14.1以上
 * Library
-  * Eigen 3 (3.3.7)
-  * Boost (1.70.0)
+  * Eigen 3
+  * Boost
 
 とりあえず動かすなら以上を用意すればいいです.
 
 ただ, 追加で
 
-* Git (2.20.1)
+* Git
 
 もあったほうが良いです.
 
@@ -53,9 +51,8 @@
 
 インストール時のusernameは適当でorganizationは空欄で大丈夫です.
 
-**注意: 途中でVS2017等のIntegrationのチェックを外して, VS2013 shellのinstallにチェックを入れてください.**
+**注意: 途中でVS2017等のIntegrationのチェックを外して, TwinCAT XAE Shellのinstallにチェックを入れてください.**
 
-![screenshot.3](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.3.png)
 
 インストール後, "C:\TwinCAT\3.1\System\win8settick.bat"を右クリックして, 「管理者として実行」を行ってください.
 
