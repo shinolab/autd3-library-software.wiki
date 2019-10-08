@@ -25,3 +25,14 @@ Unless otherwise specified, the following units are used for physical quantities
 * Length - millimeter [mm]
 * Angle  - radian [rad]
 * Time   - millisecond [ms]
+
+# Scalability
+
+AUTD has high scalability; AUTD connects each other in a daisy chain topology with precise timing synchronization.
+By using EtherCAT, AUTD can synchronize the time in all devices within sub-micro seconds.
+
+![](https://github.com/shinolab/autd3-library-software/wiki/images/autd_back.png)
+
+# Power
+
+AUTD requires a 24V power supply. An AUTD device consumes up to 2A.
