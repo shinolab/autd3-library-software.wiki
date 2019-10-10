@@ -26,7 +26,7 @@ More hardware details are available [here](https://github.com/shinolab/autd3-lib
 
 #### 1. Visual Studio 2019 ####
 
-Download Visual Studio 2019 from the [homepage](https://visualstudio.microsoft.com/vs/enterprise/) and install it.
+Download Visual Studio 2019 from the [official site](https://visualstudio.microsoft.com/vs/enterprise/) and install it.
 
 Note that "**.Net desktop development**" and "**Desktop development with C++**" are required.
 ![screenshot.2](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.2.png)
