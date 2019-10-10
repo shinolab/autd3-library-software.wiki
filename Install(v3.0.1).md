@@ -20,7 +20,7 @@ If you use TwinCAT on Windows, please also see [here](https://github.com/shinola
 
 More hardware details are available [here](https://github.com/shinolab/autd3-library-software/wiki/Device-Information).
 
-## Install software##
+## Install software ##
 
 ### Windows ###
 
