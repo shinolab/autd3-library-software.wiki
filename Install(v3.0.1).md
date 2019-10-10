@@ -3,7 +3,7 @@
 * Hardware
   * AUTDv3
   * 24V DC power supply
-  * Cat 5e ethernet cable (or compatible one)
+  * Cat 5e ethernet cable (or superior one)
 * Software
   * Windows:
      * Visual Studio 2019 or 2017
@@ -13,7 +13,14 @@
   
 If you use TwinCAT on Windows, please also see [here](https://github.com/shinolab/autd3-library-software/wiki/Install(v3.0.0)).
 
-## Install ##
+## Setup Hardware ##
+
+1. Connect AUTD Devices with a PC by cat 5e or superior cable. 
+2. Supply 24V power to AUTD devices. A device consumes up to 2A.
+
+More hardware details are available [here](https://github.com/shinolab/autd3-library-software/wiki/Device-Information).
+
+## Install software##
 
 ### Windows ###
 
@@ -24,7 +31,7 @@ Download Visual Studio 2019 from the [homepage](https://visualstudio.microsoft.c
 Note that "**.Net desktop development**" and "**Desktop development with C++**" are required.
 ![screenshot.2](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.2.png)
 ```diff
-# Sorry, the above image is in Japanese...
+# Sorry, the above image is in Japanese.
 ```
 
 #### 2. Eigen3 ####
@@ -32,12 +39,12 @@ Note that "**.Net desktop development**" and "**Desktop development with C++**" 
 Download the latest release of Eigen3 from the [official site](http://eigen.tuxfamily.org/index.php?title=Main_Page) and unzip it.
 Then, place Eigen3 wherever you like.
 
-Here, for example, I created a `Lib` folder directly under `C:\,` and placed Eigen3 in `C:\Lib`.
+Here, for example, I created a `Lib` folder directly under `C:\` and placed Eigen3 in `C:\Lib`.
 ![screenshot.4](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.4.png)
 
 Finally, add this path (`C:\Lib\Eigen3` in this example) to the system environment variable PATH.
 
-#### 3. CMakeのインストール ####
+#### 3. CMake ####
 
 Download CMake from the [official site](https://cmake.org/download/) and install it.
 
