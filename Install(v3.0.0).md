@@ -1,156 +1,106 @@
-執筆日時: 2019/10/03
-最終確認日時: 2019/10/03
-
-### 必要なもの ###
+## Requirements ##
 
 * Hardware
   * AUTDv3
-  * 24V電源
-  * Cat5e以上のLANケーブル
+  * 24V DC power supply
+  * Cat 5e ethernet cable (or superior one)
+  * Windows PC (Linux and Mac are not supported by TwinCAT.)
 * Software
   * Visual Studio 2019 or 2017
   * TwinCAT 3.1
-  * CMake 3.14.1以上
-* Library
-  * Eigen 3
-  * Boost
+  * CMake
+  * Boost library
+  * Eigen3 library
 
-とりあえず動かすなら以上を用意すればいいです.
+### Install ###
 
-ただ, 追加で
+#### 1. Visual Studio 2019 ####
 
-* Git
+Download Visual Studio 2019 from the [official site](https://visualstudio.microsoft.com/vs/enterprise/) and install it.
 
-もあったほうが良いです.
-
-### 手順 ###
-
-#### 1. Visual Studio 2019 Community Editionのインストール ####
-
-2017も同様です.
-
-まずは[公式サイト](https://visualstudio.microsoft.com/ja/thank-you-downloading-visual-studio/?sku=Community&rel=16)からVS2019をダウンロードし, インストールします.
+Note that "**.Net desktop development**" and "**Desktop development with C++**" are required.
 ![screenshot.2](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.2.png)
-**.Net デスクトップ開発**と**C++によるデスクトップ開発**が入っていればいいです. 
+```diff
+# Sorry, the above image is in Japanese.
+```
 
-既にVS2019がインストールされている場合も,  同様に上記インストーラからこの二つが入っていることを確認してください．
+#### 2. TwinCAT ####
 
-だいぶ時間がかかるので気長に待ちます.
+Install TwinCAT 3.1 XAE from the [official site](https://www.beckhoff.co.jp/english/default.htm) and install it.
 
-#### 2. Gitのインストール ####
-
-[公式サイト](https://git-scm.com/)からGitをダウンロードし, インストールします.
-
-途中で色々聞かれますが, 基本デフォルトのままで大丈夫です.
-
-#### 3. TwinCATのインストール ####
-
-[公式サイト](https://www.beckhoff.co.jp/english/default.htm)からTwinCat 3.1 XAEをダウンロードし, 適当に解凍して, インストールします.
-
-ダウンロードには登録が必要かもしれません.
-
-インストール時のusernameは適当でorganizationは空欄で大丈夫です.
-
-**注意: 途中でVS2017等のIntegrationのチェックを外して, TwinCAT XAE Shellのinstallにチェックを入れてください.**
+**Note: Check TwinCAT XAE Shell install and uncheck Visual Studio Integration.**
 ![twincat](https://github.com/shinolab/autd3-library-software/wiki/images/twincat.png)
 
-インストール後, "C:\TwinCAT\3.1\System\win8settick.bat"を右クリックして, 「管理者として実行」を行ってください.
+After installation, execute "C:\TwinCAT\3.1\System\win8settick.bat" as administrator.
 
-念のため, 再起動をお勧めします.
+#### 3. Eigen3 ####
 
-#### 4. Eigen3のインストール ####
+Download the latest release of Eigen3 from the [official site](http://eigen.tuxfamily.org/index.php?title=Main_Page) and unzip it.
+Then, place Eigen3 wherever you like.
 
-[公式サイト](http://eigen.tuxfamily.org/index.php?title=Main_Page)から Eigen3のlatest stable releaseをダウンロードし, 適当に解凍します.
-
-解凍した物を適当な場所に置いておきます.
-
-ここでは, 名前を"Eigen3"に変更し, C直下に"Lib"フォルダを作り, その中に置きました.
+Here, for example, I created a `Lib` folder directly under `C:\` and placed Eigen3 in `C:\Lib`.
 ![screenshot.4](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.4.png)
-最後にこのパス(この例だとC:\Lib\Eigen3)をシステム環境変数PATHに追加します.
 
-#### 5. Boostのインストール ####
+Finally, add this path (`C:\Lib\Eigen3` in this example) to the system environment variable PATH.
+
+#### 4. Boost ####
   
-[公式サイト](https://www.boost.org/users/download/)からwindows versionをダウンロードし, 適当に解凍します.
-
-解凍した物を適当な場所に置いておきます.
-
-ここでは, C直下の"Lib"フォルダ中に置きました.  
+Download the latest release of Boost from the [official site](https://www.boost.org/users/download/) and unzip it.
+Then, place it wherever you like.
+Here, for example, I placed it in `C:\Lib`.
   
-次にコマンドプロンプトを起動します. 起動は「Winキー+R」で"ファイル名を指定して実行"から"cmd"と打つのが簡単です.
-
-起動後, 解凍フォルダまで移動します.
-
-`cd C:\Lib\boost_1_70_0`
-
-を入力しEnter, 該当フォルダまで移動したら
-
-`bootstrap.bat`
-
-と入力しEnter.
-最後に
-
-`b2.exe toolset=msvc-14.2 link=static runtime-link=static,shared --build-dir=build/x64 address-model=64 -j8 install --includedir=C:\Lib\boost_1_70_0\include --libdir=C:\Lib\boost_1_70_0\stage\lib\x64`
-
-を入力してEnterでビルドが始まります. かなり長いので気長に待ちましょう. (32bit版が欲しい場合はこのコマンドのx64をx86に, address-model=32にしてください. vs2017の場合はtoolset=msvc-14.1です)
-
-**以上, 各自のインストール先のフォルダとversionによって合わせてください.**
+Open command prompt, and input following commands.
+```
+cd C:\Lib\boost_1_70_0
+bootstrap.bat
+b2.exe toolset=msvc-14.2 link=static runtime-link=static,shared --build-dir=build/x64 address-model=64 -j8 install --includedir=C:\Lib\boost_1_70_0\include --libdir=C:\Lib\boost_1_70_0\stage\lib\x64
+```
+**Please adjust commands according to your installation folder and boost version you downloaded.**
+ 
+Finally, create a system variable named `BOOST_ROOT` and add this install path (`C:\Lib\boost_1_70_0` in this example).
   
-最後に, ユーザ環境変数に**BOOST_ROOTという名前の変数を作り**, このパス(この例だとC:\Lib\boost_1_70_0)を追加します.
-  
-#### 6. CMakeのインストール ####
+#### 5. CMake ####
 
-[公式サイト](https://cmake.org/download/)からダウンロードしてインストールするだけです.
+Download CMake from the [official site](https://cmake.org/download/) and install it.
 
-設定はデフォルトのままで大丈夫です．
+#### 7. AUTD Library ####
 
-#### 7. AUTD Libraryのインストール ####
-
-適当な場所でGit Bashを開きます. デフォルトインストールだと, 右クリックメニューに"Git Bash Here"が追加されています.
-
-ここでは, Desktopにしました. 
-
-Bash画面から
-
-`git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.0`
-
-を入力してEnter.
+Open "git bash" wherever you like and input the following commands.
 
 ```
+git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.0
 cd autd3-library-software
 git submodule update --init --recursive
 ```
 
-をそれぞれ入力しEnter. 終了後, Bashは閉じてもらって大丈夫です.
+Then, please execute "autd3-library-software\client\build.ps1 or build.bat"
+(If you use VS2017 or Win32, please see readme.)
 
-次に"autd3-library-software\client"フォルダの中に"build.ps1"または"build.bat"があるのでこれをダブルクリックで実行してください.
-(powershell scriptの実行には, 実行ポリシーの変更が必要かもしれません. また, VS2017やx86を使いたい人はreadmeを参照して下さい.)
+After successful completion, 'autd3.sln' is generated under the 'build' folder.
 
-正常に終了すると, buildフォルダ以下にautd3.slnが生成されています.
+Finnaly, copy "autd3-library-software\dist\server\AUTD.xml" to "C:\TwinCAT\3.1\Config\Io\EtherCAT\".
 
-また, "autd3-library-software\dist\server"フォルダ以下にある"AUTD.xml"を"C:\TwinCAT\3.1\Config\Io\EtherCAT\"にコピーしてください.
+### Test ###
 
-以上で, インストールは終了です.
+1. Connect AUTD Devices with a PC by cat 5e or superior cable. 
+2. Supply 24V power to AUTD devices. A device consumes up to 2A.
+3. Execute "autd3-library-software\dist\server\AUTDServer.exe".
+    * You will be asked to enter the IP Address, but please enter without input anything.
+    * ** You should execute AUTDServer every time the AUTD or PC is turned off or reconnected. **
+4. (In the first time) License related errors will appear, so do not close "AUTDServer" and add License from the "TwinCATAUTDServer".
+  ![screenshot.5](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.5.png)
+   * Open SYSTEM → License as shown in the above image and click "7 Days Trial License ...". Then, enter the text that appears on the screen.
+   * ** License expires in 7 days, but you can update it freely. **
+   After adding license, close `AUTDServer.exe` and execute it again.
 
-続けて, 以下のテストを実行してください.
+5. Open "autd3-library-software\client\build\autd3.sln" and press "Ctrl + F5" to execute the program.
 
-### テスト ###
+## Troubleshooting ##
 
-1. AUTDを電源につなぎ, また, PCとLANケーブルでつなぎます.
-2. まず, "autd3-library-software\dist\server"フォルダ内の"AUTDServer.exe"を実行します.
-  * IP Addressの入力を求められますが, 何も入力せずEnterでOKです.
-  *  **この作業は, AUTDやPCの電源を落としたり, AUTDをつなぎなおした場合に毎回必要です.**
-3. (初回は)License関係のエラーが出るので, "AUTDServer.exe"を閉じずに, 裏で開かれた"TwinCATAUTDServer"プロジェクトからLisenceを追加します．
- ![screenshot.5](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.5.png)
-  この画像の通りに, SYSTEM→Licenseを開いて, "7 Days Trial License..."をクリックします. 画面に現れた文字列を入力してOKしてください.
-  * **この作業はライセンスが切れる度, すなわち7日毎に行う必要があります.**
+* **No devices were found**
+    * Install `Compatible devices` in TwinCATAUTDServer.
 
-4. プロジェクトとAUTDServer.exeを閉じ, もう一度AUTDServer.exeを起動します. 特に問題なければAUTDServer.exeもTwinCATAUTDServerも閉じてしまって問題ないです.
- * **No devices were foundと出てしまう場合.**
-  TwinCATAUTDServerプロジェクトのツールバー"TWINCAT"→"Show Realtime Ethernet Compatible Devices..."から, Compatible devicesをinstallします.  
- ![screenshot.6](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.6.png)  
- ![screenshot.7](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.7.png)
- * この一覧に何もない場合は, TwinCATがPCのネットワークカードに対応してないです. デスクトップの場合は[この辺](https://www.amazon.co.jp/%E3%82%A4%E3%83%B3%E3%83%86%E3%83%AB-Gigabit-Desktop-Adapter-EXPI9301CT/dp/B001CXWWBE)とかを購入してください. ラップトップの場合はあきらめましょう.
+    ![screenshot.6](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.6.png)  
+    ![screenshot.7](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.7.png)
 
-5. buildした"autd3-library-software\client\build\autd3.sln"を開き, 「Ctrl+F5」を押してプログラムを実行します.
-
-6. AUTDが動けば成功です.
+    * If there is nothing in this list, TwinCAT is not compatible with the network cards you use.
