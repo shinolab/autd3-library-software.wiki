@@ -11,7 +11,7 @@
   * CMake (version 3.10 or higher)
   * Eigen 3 Library
   
-If you use TwinCAT on Windows, please also see [here] (https://github.com/shinolab/autd3-library-software/wiki/Install(v3.0.0)).
+If you use TwinCAT on Windows, please also see [here](https://github.com/shinolab/autd3-library-software/wiki/Install(v3.0.0)).
 
 ## Install ##
 
@@ -21,45 +21,33 @@ If you use TwinCAT on Windows, please also see [here] (https://github.com/shinol
 
 Download Visual Studio 2019 from the [homepage](https://visualstudio.microsoft.com/vs/enterprise/) and install it.
 
+Note that "**.Net desktop development**" and "**Desktop development with C++**" are required.
 ![screenshot.2](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.2.png)
 ```diff
-# Sorry, above image is in Japanese...
+# Sorry, the above image is in Japanese...
 ```
-**.Net デスクトップ開発**と**C++によるデスクトップ開発**が入っていればいいです. 
 
-#### 2. Gitのインストール ####
+#### 2. Eigen3 ####
 
-[公式サイト](https://git-scm.com/)からGitをダウンロードし, インストールします.
+Download the latest release of Eigen3 from the [official site](http://eigen.tuxfamily.org/index.php?title=Main_Page) and unzip it.
+Then, place Eigen3 wherever you like.
 
-途中で色々聞かれますが, 基本デフォルトのままで大丈夫です.
-
-#### 3. Eigen3のインストール ####
-
-[公式サイト](http://eigen.tuxfamily.org/index.php?title=Main_Page)から Eigen3のlatest stable releaseをダウンロードし, 適当に解凍します.
-
-解凍した物を適当な場所に置いておきます.
-
-ここでは, 名前を"Eigen3"に変更し, C直下に"Lib"フォルダを作り, その中に置きました.
+Here, for example, I created a `Lib` folder directly under `C:\,` and placed Eigen3 in `C:\Lib`.
 ![screenshot.4](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.4.png)
-最後にこのパス(この例だとC:\Lib\Eigen3)をシステム環境変数PATHに追加します.
 
-#### 4. CMakeのインストール ####
+Finally, add this path (`C:\Lib\Eigen3` in this example) to the system environment variable PATH.
 
-[公式サイト](https://cmake.org/download/)からダウンロードしてインストールするだけです.
+#### 3. CMakeのインストール ####
 
-設定はデフォルトのままで大丈夫です．
+Download CMake from the [official site](https://cmake.org/download/) and install it.
 
-#### 5. Winpcap ####
+#### 4. Winpcap ####
 
-これも[公式サイト](https://www.winpcap.org/install/default.htm)からダウンロードしてインストールするだけです.
+Download Winpcap from the [official site](https://www.winpcap.org/install/default.htm) and install it.
 
-#### 6. AUTD Libraryのインストール ####
+#### 5. AUTD Library ####
 
-適当な場所でGit Bashを開きます. デフォルトインストールだと, 右クリックメニューに"Git Bash Here"が追加されています.
-
-ここでは, Desktopにしました. 
-
-Bash画面から
+Open "git bash" wherever you like and input the following commands.
 
 ```
 git clone https://github.com/shinolab/autd3-library-software.git
@@ -67,25 +55,15 @@ cd autd3-library-software
 git submodule update --init --recursive
 ```
 
-をそれぞれ入力しEnter. 終了後, Bashは閉じてもらって大丈夫です.
+Then, please execute "autd3-library-software\client\build.ps1 or build.bat"
+(If you use VS2017 or Win32, please see readme.)
 
-次に"autd3-library-software\client"フォルダの中に"build.ps1"または"build.bat"があるのでこれをダブルクリックで実行してください.
-(powershell scriptの実行には, 実行ポリシーの変更が必要かもしれません. また, VS2017やx86を使いたい人はreadmeを参照して下さい.)
-
-正常に終了すると, buildフォルダ以下にautd3.slnが生成されています.
-
-以上で, インストールは終了です.
+After successful completion, 'autd3.sln' is generated under the 'build' folder.
 
 ### Linux ###
 
-Eigenがない場合は
 ```
 sudo apt-get install libeigen3-dev
-```
-で入れておいてください.
-
-あとは, ターミナルから
-```
 git clone https://github.com/shinolab/autd3-library-software.git
 cd autd3-library-software
 git submodule update --init --recursive
@@ -95,18 +73,11 @@ cmake ..
 make
 sudo example_soem/simple_soem
 ```
-でできます.
 
 ### MacOSX ###
 
-Eigenがない場合は
 ```
 brew install eigen
-```
-で入れておいてください.
-
-あとは, ターミナルから
-```
 git clone https://github.com/shinolab/autd3-library-software.git
 cd autd3-library-software
 git submodule update --init --recursive
@@ -116,5 +87,3 @@ cmake ..
 make
 sudo example_soem/simple_soem
 ```
-でできます. 
-C++のコンパイラをclangに指定しておく必要があります
