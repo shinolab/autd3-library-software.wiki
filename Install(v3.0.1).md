@@ -1,46 +1,31 @@
-執筆日時: 2019/09/11
-最終確認日時: 2019/09/11
-
-### 必要なもの ###
+## Requirements ##
 
 * Hardware
   * AUTDv3
-  * 24V電源
-  * Cat5e以上のLANケーブル
+  * 24V DC power supply
+  * Cat 5e ethernet cable (or compatible one)
 * Software
-  * Windows: Visual Studio 2019 or 2017
-  * Windows: WinPcap
-  * Linux: gcc
-  * MacOSX: clang
-  * CMake 3.10以上
-* Library
-  * Eigen 3
+  * Windows:
+     * Visual Studio 2019 or 2017
+     * WinPcap
+  * CMake (version 3.10 or higher)
+  * Eigen 3 Library
+  
+If you use TwinCAT on Windows, please also see [here] (https://github.com/shinolab/autd3-library-software/wiki/Install(v3.0.0)).
 
-とりあえず動かすなら以上を用意すればいいです.
-
-ただ, 追加で
-
-* Git
-
-もあったほうが良いです.
-
-また, WindowsでTwinCATを利用する場合は[こちら](https://github.com/shinolab/autd3-library-software/wiki/Install(v3.0.0))も参照してください.
-
-## 手順 ##
+## Install ##
 
 ### Windows ###
 
-#### 1. Visual Studio 2019 Community Editionのインストール ####
+#### 1. Visual Studio 2019 ####
 
-2017も同様です.
+Download Visual Studio 2019 from the [homepage](https://visualstudio.microsoft.com/vs/enterprise/) and install it.
 
-まずは[公式サイト](https://visualstudio.microsoft.com/ja/thank-you-downloading-visual-studio/?sku=Community&rel=16)からVS2019をダウンロードし, インストールします.
 ![screenshot.2](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.2.png)
+```diff
+# Sorry, above image is in Japanese...
+```
 **.Net デスクトップ開発**と**C++によるデスクトップ開発**が入っていればいいです. 
-
-既にVS2019がインストールされている場合も,  同様に上記インストーラからこの二つが入っていることを確認してください．
-
-だいぶ時間がかかるので気長に待ちます.
 
 #### 2. Gitのインストール ####
 
