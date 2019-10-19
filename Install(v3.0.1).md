@@ -5,7 +5,7 @@
   * 24V DC power supply
   * Cat 5e ethernet cable (or superior one)
 * Software
-  * Windows:
+  * If Windows:
      * Visual Studio 2019 or 2017
      * WinPcap
   * CMake (version 3.10 or higher)
@@ -74,6 +74,7 @@ sudo apt-get install libeigen3-dev
 git clone https://github.com/shinolab/autd3-library-software.git
 cd autd3-library-software
 git submodule update --init --recursive
+cd client
 mkdir build
 cd build 
 cmake ..
@@ -88,6 +89,7 @@ brew install eigen
 git clone https://github.com/shinolab/autd3-library-software.git
 cd autd3-library-software
 git submodule update --init --recursive
+cd client
 mkdir build
 cd build 
 cmake ..
