@@ -57,7 +57,7 @@ Download Winpcap from the [official site](https://www.winpcap.org/install/defaul
 Open "git bash" wherever you like and input the following commands.
 
 ```
-git clone https://github.com/shinolab/autd3-library-software.git
+git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.1
 cd autd3-library-software
 git submodule update --init --recursive
 ```
@@ -71,7 +71,7 @@ After successful completion, 'autd3.sln' is generated under the 'build' folder.
 
 ```
 sudo apt-get install libeigen3-dev
-git clone https://github.com/shinolab/autd3-library-software.git
+git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.1
 cd autd3-library-software
 git submodule update --init --recursive
 cd client
@@ -86,7 +86,7 @@ sudo example_soem/simple_soem
 
 ```
 brew install eigen
-git clone https://github.com/shinolab/autd3-library-software.git
+git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.1
 cd autd3-library-software
 git submodule update --init --recursive
 cd client
