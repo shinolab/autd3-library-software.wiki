@@ -82,9 +82,7 @@ sudo example_soem/simple_soem
 
 ```
 brew install eigen
-git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.1
-cd autd3-library-software
-git submodule update --init --recursive
+git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.1 --recursive
 cd client
 mkdir build
 cd build 
