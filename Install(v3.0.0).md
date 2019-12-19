@@ -68,9 +68,7 @@ Download CMake from the [official site](https://cmake.org/download/) and install
 Open "git bash" wherever you like and input the following commands.
 
 ```
-git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.0
-cd autd3-library-software
-git submodule update --init --recursive
+git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.0 --recursive
 ```
 
 Then, please execute "autd3-library-software\client\build.ps1 or build.bat"
