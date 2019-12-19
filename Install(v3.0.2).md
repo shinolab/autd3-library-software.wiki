@@ -73,9 +73,7 @@ After successful completion, 'autd3.sln' is generated under the 'build' folder.
 
 ```
 sudo apt-get install libeigen3-dev
-git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.2
-cd autd3-library-software
-git submodule update --init --recursive
+git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.2 --recursive
 cd client
 mkdir build
 cd build 
@@ -88,9 +86,7 @@ sudo example_soem/simple_soem
 
 ```
 brew install eigen
-git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.2
-cd autd3-library-software
-git submodule update --init --recursive
+git clone https://github.com/shinolab/autd3-library-software.git -b v3.0.2 --recursive
 cd client
 mkdir build
 cd build 
