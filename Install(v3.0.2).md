@@ -7,7 +7,7 @@
 * Software
   * If Windows:
      * Visual Studio 2019 or 2017
-     * WinPcap
+     * [Npcap](https://nmap.org/npcap/) (**WinPcap API-compatible mode**) or [WinPcap](https://www.winpcap.org/)
   * CMake (version 3.10 or higher)
   * Eigen 3 Library
   
@@ -52,7 +52,9 @@ Download CMake from the [official site](https://cmake.org/download/) and install
 
 #### 4. Winpcap ####
 
-Download Winpcap from the [official site](https://www.winpcap.org/install/default.htm) and install it.
+Download [Npcap](https://nmap.org/npcap/) or [WinPcap](https://www.winpcap.org/) and install it.
+
+Please make sure enabling WinPcap API-compatible mode if using Npcap.
 
 #### 5. AUTD Library ####
 
