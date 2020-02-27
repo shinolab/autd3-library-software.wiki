@@ -1,3 +1,7 @@
+# Version
+
+Latest version is v0.3.0
+
 # Requirements #
 
 * Hardware
@@ -5,7 +9,7 @@
   * 24V DC power supply
   * Cat 5e ethernet cable (or superior one)
 * Software
-  * If Windows:
+  * Windows:
      * [Npcap](https://nmap.org/npcap/) (**WinPcap API-compatible mode**) or [WinPcap](https://www.winpcap.org/)
   
 If you use TwinCAT on Windows, please also see [here](https://github.com/shinolab/autd3-library-software/wiki/How-to-install-AUTDServer).
