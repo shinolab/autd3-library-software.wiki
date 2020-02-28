@@ -1,6 +1,6 @@
 # Version
 
-Latest version is v0.3.0
+Latest version is v0.3.1
 
 # Requirements #
 
@@ -54,8 +54,6 @@ For more details, please refer to each repository.
 ## Example
 
 Please refer to [example](https://github.com/shinolab/autd3-library-software/tree/master/client/example) and [example_soem](https://github.com/shinolab/autd3-library-software/tree/master/client/example_soem).
-
-You have to use Eigen3.
 
 # [How to install TwinCAT](https://github.com/shinolab/autd3-library-software/wiki/How-to-install-AUTDServer)
   * Available in Windows only
