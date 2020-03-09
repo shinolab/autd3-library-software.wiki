@@ -11,5 +11,11 @@ The spatial resolution is up to the used wavelength (e.g., 8.5 mm at 40 kHz).
 Despite these restrictions, you can freely design the spatiotemporal distribution of force within that range and create various tactile sensations.
 
 This area of ​​technology that stimulates tactile sensation in a non-contact manner is called "Midair Haptics," and we refer to this ultrasound midair haptics device as the Airborne Ultrasound Tactile Display (AUTD).
-The essential parts of AUTD were proposed and established by The University of Tokyo between 2008 and the early 2010s.
-Since then, universities and private companies from various countries have entered, and R&D has been actively conducted.
+The essential parts of AUTD were proposed and established by The University of Tokyo between 2008 and the early 2010s [1][2].
+Since then, some universities and companies from various countries have entered, and R&D has been actively conducted.
+
+[Please also see a list of our studies using AUTD on our laboratory's website.](https://hapislab.org/airborne-ultrasound-tactile-display)
+
+[1]: [Takayuki Iwamoto, Mari Tatezono, and Hiroyuki Shinoda: Non-contact Method for Producing Tactile Sensation Using Airborne Ultrasound, Haptics: Perception, Devices and Scenarios: 6th International Conference, Eurohaptics 2008 Proceedings (Lecture Notes in Computer Science), pp.504-513, 2008.](https://hapislab.org/public/hiroyuki_shinoda/research/pdf/08Eurohaptics_iwamoto.pdf)
+
+[2]: [Takayuki Hoshi, Masafumi Takahashi, Takayuki Iwamoto, and Hiroyuki Shinoda: Noncontact Tactile Display Based on Radiation Pressure of Airborne Ultrasound, IEEE Trans. on Haptics, Vol. 3, No. 3, pp.155-165, 2010.](https://hapislab.org/public/hiroyuki_shinoda/research/pdf/10_Trans_Haptics_Hoshi.pdf)
