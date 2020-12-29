@@ -1,3 +1,15 @@
+# 🔥CAUTION🔥 
+
+* TwinCAT is not compatible with **Hyper-V** and **Virtual Machine Platform**
+* If you are using WSL2, these features may be enabled
+  * You can disable them using the following commands, using Powershell as administrator
+  ```
+  Disable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-Hypervisor
+  Disable-WindowsOptionalFeature -online -featurename VirtualMachinePlatform
+  ```
+
+# Install
+
 1. Download TwinCAT 3.1 XAE from the [official site](https://www.beckhoff.co.jp/english/default.htm) and install it. **Note: Check TwinCAT XAE Shell install and uncheck Visual Studio Integration.**
 
     ![twincat](https://github.com/shinolab/autd3-library-software/wiki/images/twincat.png)
@@ -13,4 +25,4 @@
     * Open SYSTEM → License as shown in the above image and click "7 Days Trial License ...". Then, enter the text that appears on the screen.
     * **License expires in 7 days, but you can update it freely.**
   ![screenshot.5](https://github.com/shinolab/autd3-library-software/wiki/images/screenshot.5.png)
-6. After adding license, close `AUTDServer.exe` and execute it again.
+6. After adding the license, close `AUTDServer.exe` and execute it again.
