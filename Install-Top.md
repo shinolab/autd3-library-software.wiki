@@ -1,16 +1,17 @@
 # Version
 
-Latest version is v0.3.1
+Latest version is v0.9.0
 
 # Requirements #
 
 * Hardware
-  * AUTDv3
+  * AUTD3
   * 24V DC power supply
   * Cat 5e ethernet cable (or superior one)
 * Software
-  * Windows:
+  * Windows: you can use two EtherCAT Master software, SOEM, and TwinCAT, requiring the following software, respectively.
      * [Npcap](https://nmap.org/npcap/) (**WinPcap API-compatible mode**) or [WinPcap](https://www.winpcap.org/)
+     * TwinCAT 
   
 If you use TwinCAT on Windows, please also see [here](https://github.com/shinolab/autd3-library-software/wiki/How-to-install-AUTDServer).
 
@@ -25,8 +26,8 @@ More hardware details are available [here](https://github.com/shinolab/autd3-lib
 
 # Setup Software #
 
-## Binary Build (x64 only)
-Build binaries for Windows, Linux, and macOS are available in [Github Release Page](https://github.com/shinolab/autd3-library-software/releases).
+## Pre-build binaries
+Pre-build binaries for Windows, Linux, and macOS are available in [Github Release Page](https://github.com/shinolab/autd3-library-software/releases).
 
 ## Source Build
 
