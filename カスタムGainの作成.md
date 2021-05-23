@@ -2,37 +2,32 @@
 
 `autd::gain::Gain`クラスを継承したクラスを作成することで, 独自のGainを作成することができます.
 
-ここでは, 焦点を生成するGainを自分で定義してみましょう. (もちろん, これはautd::FocalPointGainと同等です.)
+ここでは, 焦点を生成するGainを自分で定義してみましょう. (もちろん, これはautd::gain::FocalPointと同等です.)
 ```cpp
 class CustomFocus : public autd::gain::Gain {
  public:
-  static autd::GainPtr Create(autd::Vector3 point) {
+  static autd::GainPtr create(const autd::Vector3& point) {
     auto gain = std::make_shared<CustomFocus>();
     gain->_point = point;
     return gain;
   }
 
-  void Build() override {
-    if (this->built()) return;
+  autd::Error calc(const autd::GeometryPtr& geometry) override {
+    if (this->_built) return Ok(true);
 
-    auto geometry = this->geometry();
-
-    this->_data.clear();
-    const auto ndevice = geometry->num_devices();
-    this->_data.resize(ndevice);
-
-    const auto ULTRASOUND_WAVELENGTH = geometry->wavelength();
-    const uint16_t duty = 0xFF00;
+    const auto wavelength = geometry->wavelength();
     for (size_t dev = 0; dev < geometry->num_devices(); dev++)
       for (size_t i = 0; i < autd::NUM_TRANS_IN_UNIT; i++) {
+        const uint16_t duty = 0xFF00;
         const auto trp = geometry->position(dev, i);
         const auto dist = (trp - this->_point).norm();
-        const auto f_phase = fmod(dist, ULTRASOUND_WAVELENGTH) / ULTRASOUND_WAVELENGTH;
+        const auto f_phase = fmod(dist, wavelength) / wavelength;
         const auto phase = static_cast<uint16_t>(round(255 * (1 - f_phase)));
         this->_data[dev][i] = duty | phase;
       }
 
     this->_built = true;
+    return Ok(true);
   }
 
  private:
@@ -40,41 +35,31 @@ class CustomFocus : public autd::gain::Gain {
 };
 ```
 
-`Create`関数は適当です, ここでは, 焦点位置を引数に指定するようにしました.
-デバイスに位相･振幅データを送る`AppendGainSync()`関数の引数は`autd::GainPtr`なので, これを返すようなファクトリ関数を適当に作ってください.
+`create`関数は適当です, ここでは, 焦点位置を引数に指定するようにしました.
+デバイスに位相･振幅データを送る`Controller::send()`関数の引数は`autd::GainPtr`なので, これを返すようなファクトリ関数を適当に作ってください.
 なお, `autd::GainPtr`は`std::shared_ptr<autd::gain::Gain>`のエイリアスです.
 
-`Build()`関数は, デバイスにデータを送る前に内部で呼び出されます.
-ここで, `Gain::_data`に位相･振幅データを入れておきます.
+`calc(const autd::GeometryPtr&)`関数は, デバイスにデータを送る前に内部で呼び出されます.
+ここで, `Gain::_data`に位相･振幅データを入れていきます.
+なお, 返り値は`Error`型で, 計算に成功したかどうかを返します. 今回は失敗のしようがないので`Ok(true)`を返せばいいです.
 
-`Build()`は`AppendGain`のたびに呼ばれるので, すでにビルド済みの場合はパスします.
+`calc(const autd::GeometryPtr&)`は`AppendGain`のたびに呼ばれるので, すでにビルド済みの場合はパスします.
 ```cpp
-        if (this->built()) return;
-```
-
-まず, 位相･振幅データ`_data`を初期化します.
-`_data`の型は`std::vector<std::array<uint16_t, NUM_TRANS_IN_UNIT>>`です.
-中身は各デバイスごとの16bit位相･振幅データ配列で, 上位8bitが振幅, 下位8bitが位相です.
-```cpp
-    auto geometry = this->geometry();
-
-    this->_data.clear();
-    const auto ndevice = geometry->num_devices();
-    this->_data.resize(ndevice);
+    if (this->_built) return Ok(true);
 ```
 
 次に, 各振動子毎の位相を計算します.
-位相振幅データはそれぞれ8bitです.
-位相は0が0rad, 255が(2π * 255 / 256)radに対応します.
+位相振幅データはそれぞれ8bitです. 上位8bitが振幅(Duty比), 下位8bitが位相です.
+位相は0が0rad, 255が2π radに対応します.
 振幅は, 0がDuty比0%, 255が50%に対応します.
 ```cpp
-    const auto ULTRASOUND_WAVELENGTH = geometry->wavelength();
-    const uint16_t duty = 0xFF00;
+    const auto wavelength = geometry->wavelength();
     for (size_t dev = 0; dev < geometry->num_devices(); dev++)
       for (size_t i = 0; i < autd::NUM_TRANS_IN_UNIT; i++) {
+        const uint16_t duty = 0xFF00;
         const auto trp = geometry->position(dev, i);
         const auto dist = (trp - this->_point).norm();
-        const auto f_phase = fmod(dist, ULTRASOUND_WAVELENGTH) / ULTRASOUND_WAVELENGTH;
+        const auto f_phase = fmod(dist, wavelength) / wavelength;
         const auto phase = static_cast<uint16_t>(round(255 * (1 - f_phase)));
         this->_data[dev][i] = duty | phase;
       }
@@ -84,7 +69,6 @@ class CustomFocus : public autd::gain::Gain {
 
 あとは, これを出力するだけです.
 ```cpp
-  const auto center = autd::Vector3(TRANS_SIZE_MM * ((NUM_TRANS_X - 1) / 2.0f), TRANS_SIZE_MM * ((NUM_TRANS_Y - 1) / 2.0f), 150.0f);
-  auto g = CustomFocus::Create(center);
-  autd->AppendGainSync(g);
+  const auto g = CustomFocus::create(center);
+  autd.send(g).unwrap();
 ``` 
