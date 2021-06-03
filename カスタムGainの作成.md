@@ -70,5 +70,5 @@ class CustomFocus : public autd::gain::Gain {
 あとは, これを出力するだけです.
 ```cpp
   const auto g = CustomFocus::create(center);
-  autd.send(g).unwrap();
+  autd->send(g).unwrap();
 ``` 
