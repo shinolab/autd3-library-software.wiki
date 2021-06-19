@@ -22,7 +22,7 @@ class CustomFocus : public autd::gain::Gain {
         const auto trp = geometry->position(dev, i);
         const auto dist = (trp - this->_point).norm();
         const auto f_phase = fmod(dist, wavelength) / wavelength;
-        const auto phase = static_cast<uint16_t>(round(256 * (1 - f_phase))) & 0x00FF;
+        const auto phase = static_cast<uint16_t>(static_cast<int>((1.0 - f_phase) * 256.0) & 0x00FF);
         this->_data[dev][i] = duty | phase;
       }
 
@@ -60,7 +60,7 @@ class CustomFocus : public autd::gain::Gain {
         const auto trp = geometry->position(dev, i);
         const auto dist = (trp - this->_point).norm();
         const auto f_phase = fmod(dist, wavelength) / wavelength;
-        const auto phase = static_cast<uint16_t>(round(255 * (1 - f_phase)));
+        const auto phase = static_cast<uint16_t>(static_cast<int>((1.0 - f_phase) * 256.0) & 0x00FF);
         this->_data[dev][i] = duty | phase;
       }
 ```
