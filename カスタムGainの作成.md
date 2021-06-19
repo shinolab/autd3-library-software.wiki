@@ -22,7 +22,7 @@ class CustomFocus : public autd::gain::Gain {
         const auto trp = geometry->position(dev, i);
         const auto dist = (trp - this->_point).norm();
         const auto f_phase = fmod(dist, wavelength) / wavelength;
-        const auto phase = static_cast<uint16_t>(round(255 * (1 - f_phase)));
+        const auto phase = static_cast<uint16_t>(round(256 * (1 - f_phase))) & 0x00FF;
         this->_data[dev][i] = duty | phase;
       }
 
@@ -50,8 +50,8 @@ class CustomFocus : public autd::gain::Gain {
 
 次に, 各振動子毎の位相を計算します.
 位相振幅データはそれぞれ8bitです. 上位8bitが振幅(Duty比), 下位8bitが位相です.
-位相は0が0rad, 255が2π radに対応します.
-振幅は, 0がDuty比0%, 255が50%に対応します.
+位相は0が0rad, 255が2π * 255/256 radに対応します.
+振幅は, 0がDuty比1/512%, 255が(1+255)/512=50%に対応します.
 ```cpp
     const auto wavelength = geometry->wavelength();
     for (size_t dev = 0; dev < geometry->num_devices(); dev++)
