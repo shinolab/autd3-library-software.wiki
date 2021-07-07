@@ -5,30 +5,29 @@
 ここでは, 焦点を生成するGainを自分で定義してみましょう. (もちろん, これはautd::gain::FocalPointと同等です.)
 ```cpp
 class CustomFocus : public autd::gain::Gain {
- public:
-  static autd::GainPtr create(const autd::Vector3& point) {
-    auto gain = std::make_shared<CustomFocus>();
-    gain->_point = point;
-    return gain;
-  }
+public:
+    static autd::GainPtr create(const autd::Vector3& point) {
+        auto gain = std::make_shared<CustomFocus>();
+        gain->_point = point;
+        return gain;
+    }
 
-  autd::Error calc(const autd::GeometryPtr& geometry) override {
-    if (this->_built) return Ok(true);
+    void calc(const autd::GeometryPtr& geometry) override {
+        const auto wavelength = geometry->wavelength();
+        for (size_t dev = 0; dev < geometry->num_devices(); dev++)
+            for (size_t i = 0; i < autd::NUM_TRANS_IN_UNIT; i++) {
+                const auto trp = geometry->position(dev, i);
+                const auto dist = (trp - this->_point).norm();
+                const auto phase = core::Utilities::to_phase(dist / wavelength);
+                this->_data[dev][i] = core::Utilities::pack_to_u16(0xFF, phase);
+            }
 
-    const auto wavelength = geometry->wavelength();
-    for (size_t dev = 0; dev < geometry->num_devices(); dev++)
-      for (size_t i = 0; i < autd::NUM_TRANS_IN_UNIT; i++) {
-        const uint16_t duty = 0xFF00;
-        const auto trp = geometry->position(dev, i);
-        const auto dist = (trp - this->_point).norm();
-        const auto f_phase = fmod(dist, wavelength) / wavelength;
-        const auto phase = static_cast<uint16_t>(static_cast<int>((1.0 - f_phase) * 256.0) & 0x00FF);
-        this->_data[dev][i] = duty | phase;
-      }
+        this->_built = true;
+    }
 
-    this->_built = true;
-    return Ok(true);
-  }
+private:
+    autd::Vector3 _point;
+};
 
  private:
   autd::Vector3 _point;
@@ -41,34 +40,28 @@ class CustomFocus : public autd::gain::Gain {
 
 `calc(const autd::GeometryPtr&)`関数は, デバイスにデータを送る前に内部で呼び出されます.
 ここで, `Gain::_data`に位相･振幅データを入れていきます.
-なお, 返り値は`Error`型で, 計算に成功したかどうかを返します. 今回は失敗のしようがないので`Ok(true)`を返せばいいです.
-
-`calc(const autd::GeometryPtr&)`は`AppendGain`のたびに呼ばれるので, すでにビルド済みの場合はパスします.
-```cpp
-    if (this->_built) return Ok(true);
-```
 
 次に, 各振動子毎の位相を計算します.
 位相振幅データはそれぞれ8bitです. 上位8bitが振幅(Duty比), 下位8bitが位相です.
 位相は0が0rad, 255が2π * 255/256 radに対応します.
-振幅は, 0がDuty比1/512%, 255が(1+255)/512=50%に対応します.
+振幅は, 0がDuty比`duty_offset`/512%, 255が(`duty_offset`+255)/512%に対応します.
+(`duty_offset`はデフォルトは1です. Controller::set_duty_offset関数で0にすることもできます.)
 ```cpp
-    const auto wavelength = geometry->wavelength();
-    for (size_t dev = 0; dev < geometry->num_devices(); dev++)
-      for (size_t i = 0; i < autd::NUM_TRANS_IN_UNIT; i++) {
-        const uint16_t duty = 0xFF00;
-        const auto trp = geometry->position(dev, i);
-        const auto dist = (trp - this->_point).norm();
-        const auto f_phase = fmod(dist, wavelength) / wavelength;
-        const auto phase = static_cast<uint16_t>(static_cast<int>((1.0 - f_phase) * 256.0) & 0x00FF);
-        this->_data[dev][i] = duty | phase;
-      }
+        const auto wavelength = geometry->wavelength();
+        for (size_t dev = 0; dev < geometry->num_devices(); dev++)
+            for (size_t i = 0; i < autd::NUM_TRANS_IN_UNIT; i++) {
+                const auto trp = geometry->position(dev, i);
+                const auto dist = (trp - this->_point).norm();
+                const auto phase = core::Utilities::to_phase(dist / wavelength);
+                this->_data[dev][i] = core::Utilities::pack_to_u16(0xFF, phase);
+            }
 ```
 振動子の位置は`geometry->position(device_index, transducer_index)`で取得できます.
-距離に応じて, 位相遅れをもたせるので(1.0 - fphase)という処理が入ります.
+ここでは,0-1で規格化された位相をAUTDの位相データに変換するためのユーティリティ関数`core::Utilities::to_phase`を用いています.
+また, `core::Utilities::pack_to_u16`は2つの`uint8_t`の値を`uint16_t`にまとめるための関数です.
 
 あとは, これを出力するだけです.
 ```cpp
   const auto g = CustomFocus::create(center);
-  autd->send(g).unwrap();
+  autd->send(g);
 ``` 
